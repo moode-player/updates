@@ -280,9 +280,9 @@ do
 					# Restore the conf file
 					mv /etc/peppymeter/config.txt.save /etc/peppymeter/config.txt
 					# Add new options for 2026-11-22-1moode1
-					grep -q '^volume.curve' /etc/peppymeter/config.txt || sed -i '/^volume.gain.db.source/a volume.curve = 0.0' /etc/peppymeter/config.txt
-					grep -q '^volume.text.source' /etc/peppymeter/config.txt || sed -i '/^volume.curve/a volume.text.source = \/tmp\/peppy_volume' /etc/peppymeter/config.txt
+					grep -q '^volume.text.source' /etc/peppymeter/config.txt || sed -i '/^volume.gain.db.source/a volume.text.source = \/tmp\/peppy_volume' /etc/peppymeter/config.txt
 					grep -q '^text.source' /etc/peppymeter/config.txt || sed -i '/^volume.text.source/a text.source = \/tmp\/peppy_text' /etc/peppymeter/config.txt
+					grep -q '^volume.curve' /etc/peppymeter/config.txt || sed -i '/^text.source/a volume.curve = 0.0' /etc/peppymeter/config.txt
 				fi
 			# Libasound2 package set
 			elif [ $PKG_NAME = "libasound2-dev" ]; then
