@@ -183,9 +183,22 @@ do
 	if [ -z $PKG_INSTALLED_VER ]; then
 		if [ $PKG_NAME != "libasound2-dev" ]; then
 			message_log "** - Intalling $PACKAGE"
-			apt -y install $PACKAGE
-			if [ $? -ne 0 ]; then
-				cancel_update "** Step failed"
+			if [ $PKG_NAME = "shairport-sync" ]; then
+				apt -y install $PACKAGE
+				if [ $? -ne 0 ]; then
+					cancel_update "** Step failed"
+				else
+					message_log "** - Updating shairport-sync.conf"
+					/var/www/util/sysutil.sh upd-shairport-sync-conf
+					if [ $? -ne 0 ]; then
+						cancel_update "** Step failed"
+					fi
+				fi
+			else
+				apt -y install $PACKAGE
+				if [ $? -ne 0 ]; then
+					cancel_update "** Step failed"
+				fi
 			fi
 		else
 			message_log "** - Intalling libasound2 package set: $PKG_VER"
@@ -231,7 +244,12 @@ do
 						message_log "** - mpd failed to start after 3 tries"
 					fi
 				fi
-			elif [ $PKG_NAME = "shairport-sync" ] || $PKG_NAME = "upmpdcli" ]; then
+			elif [ $PKG_NAME = "shairport-sync" ]; then
+				apt -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" install $PACKAGE
+				if [ $? -ne 0 ]; then
+					cancel_update "** Step failed"
+				fi
+			elif [ $PKG_NAME = "upmpdcli" ]; then
 				apt -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" install $PACKAGE
 				if [ $? -ne 0 ]; then
 					cancel_update "** Step failed"
