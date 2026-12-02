@@ -34,7 +34,7 @@ python3-libupnpp=0.26.1-1moode1
 peppy-meter=2026.11.22-1moode1
 peppy-alsa=2026.07.26-1moode1
 nqptp=1.2.9-1moode1
-shairport-sync=5.6.2-3moode1
+shairport-sync=5.6.3-1moode1
 shairport-sync-metadata-reader=2.0.1~git20261003.99a5935-1moode1
 libplist-utils
 libmosquitto1
