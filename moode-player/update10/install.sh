@@ -39,9 +39,9 @@ shairport-sync-metadata-reader=2.0.1~git20261003.99a5935-1moode1
 libplist-utils
 libmosquitto1
 libconfig11
-libasound2-dev=1.2.14-1+rpt1moode1
-#libasound2-data=1.2.14-1+rpt1moode1
-#libasound2t64=1.2.14-1+rpt1moode1
+libasound2-dev=1.2.14-1+rpt1moode2
+#libasound2-data=1.2.14-1+rpt1moode2
+#libasound2t64=1.2.14-1+rpt1moode2
 )
 
 # Part 3: Kernel package
