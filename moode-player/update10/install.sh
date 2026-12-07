@@ -197,8 +197,7 @@ do
 				fi
 			# Chromium package set (use latest to replace v126)
 			elif [ $PKG_NAME = "chromium" ]; then
-				message_log "** - Updating chromium package set to $PKG_VER"
-				apt -y install chromium \
+				apt -y --allow-change-held-packages install chromium \
 					chromium-common \
 					chromium-l10n \
 					rpi-chromium-mods
