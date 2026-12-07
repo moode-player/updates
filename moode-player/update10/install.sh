@@ -183,20 +183,8 @@ do
 	if [ -z $PKG_INSTALLED_VER ]; then
 		if [ $PKG_NAME != "libasound2-dev" ]; then
 			message_log "** - Intalling $PACKAGE"
-			# shairport-sync (integrated as of r1038)
-			if [ $PKG_NAME = "shairport-sync" ]; then
-				apt -y install $PACKAGE
-				if [ $? -ne 0 ]; then
-					cancel_update "** Step failed"
-				else
-					message_log "** - Update shairport-sync.conf"
-					/var/www/util/sysutil.sh upd-shairport-sync-conf
-					if [ $? -ne 0 ]; then
-						cancel_update "** Step failed"
-					fi
-				fi
 			# Chromium package set (use latest to replace v126)
-			elif [ $PKG_NAME = "chromium" ]; then
+			if [ $PKG_NAME = "chromium" ]; then
 				apt -y --allow-change-held-packages install chromium \
 					chromium-common \
 					chromium-l10n \
