@@ -182,7 +182,7 @@ do
 	# Install new packages
 	if [ -z $PKG_INSTALLED_VER ]; then
 		if [ $PKG_NAME != "libasound2-dev" ]; then
-			message_log "** - Intalling $PACKAGE"
+			message_log "** - Installing $PACKAGE"
 			# Chromium package set (use latest to replace v126)
 			if [ $PKG_NAME = "chromium" ]; then
 				apt -y --allow-change-held-packages install chromium \
@@ -199,7 +199,7 @@ do
 				fi
 			fi
 		else
-			message_log "** - Intalling libasound2 package set: $PKG_VER"
+			message_log "** - Installing libasound2 package set: $PKG_VER"
 			apt -y install libasound2-dev=$PKG_VER \
 				libasound2-data=$PKG_VER \
 				libasound2t64=$PKG_VER
