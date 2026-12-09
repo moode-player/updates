@@ -337,6 +337,8 @@ fi
 # Overwrite Squeezelite package file with moode file
 wget -q https://raw.githubusercontent.com/moode-player/moode/develop/lib/systemd/system/squeezelite.overwrite.service -O /lib/systemd/system/squeezelite.service
 systemctl disable squeezelite
+# Post r1038 fix: Turn off Spotify Connect (discontinued)
+sqlite3 $SQLDB "UPDATE cfg_system SET value='0' WHERE param='spotifysvc'"
 
 # 8 - Flush cached disk writes
 STEP=$((STEP + 1))
