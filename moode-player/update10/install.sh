@@ -17,6 +17,7 @@ SQLDB=/var/local/www/db/moode-sqlite3.db
 PKG_UPDATES=(
 moode-player=$MOODE_RELEASE
 mpd=0.25.2-1moode1
+mpd2cdspvolume=3.0.0-1moode1
 squeezelite=2.0.0-1541+git20250609.72e1fd8-1moode1
 caps=0.9.26-1moode1
 camilladsp=4.1.3-1moode1
