@@ -20,12 +20,13 @@ mpd=0.25.2-1moode1
 mpd2cdspvolume=3.0.0-1moode1
 squeezelite=2.0.0-1541+git20250609.72e1fd8-1moode1
 caps=0.9.26-1moode1
-camilladsp=4.1.3-1moode1
-camillagui=4.1.0-1moode1
 chromium
+camilladsp=5.0.0-1moode1~dev5
+camillagui=5.0.0-1moode1~dev5
 python3-camilladsp-plot=4.1.0-1moode1
-python3-camilladsp=4.0.0-1moode1
+python3-camilladsp=5.0.0-1moode1~dev3
 alsa-cdsp=1.3.0-4moode1
+headbox=0.7.3-1moode1
 upmpdcli=1.9.17-1moode1
 upmpdcli-tidal=1.9.17-1moode1
 upmpdcli-qobuz=1.9.17-1moode1
