@@ -211,100 +211,109 @@ do
 		fi
 	# Update previously installed packages
 	else
-		dpkg --compare-versions $PKG_VER "gt" $PKG_INSTALLED_VER
-		if [ $? -eq 0 ]; then
-			if [ $PKG_NAME != "libasound2-dev" ]; then
-				message_log "** - Updating $PKG_NAME: to $PKG_VER"
+		if [ $PKG_NAME = $PKG_VER ]; then
+			# Packages in the list w/o a version spec
+			message_log "** - Updating $PKG_NAME"
+			apt -y install $PACKAGE
+			if [ $? -ne 0 ]; then
+				cancel_update "** Step failed"
 			fi
-			# Update with options
-			if [ $PKG_NAME = "moode-player" ]; then
-				apt -y -o Dpkg::Options::="--force-confnew" install $PACKAGE
-				if [ $? -ne 0 ]; then
-					cancel_update "** Step failed"
+		else
+			dpkg --compare-versions $PKG_VER "gt" $PKG_INSTALLED_VER
+			if [ $? -eq 0 ]; then
+				if [ $PKG_NAME != "libasound2-dev" ]; then
+					message_log "** - Updating $PKG_NAME: to $PKG_VER"
 				fi
-			elif [ $PKG_NAME = "mpd" ]; then
-				apt -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" install $PACKAGE
-				if [ $? -ne 0 ]; then
-					cancel_update "** Step failed"
-				else
-					message_log "** - Starting mpd..."
-					for i in {1..6}
-					do
-						systemctl start mpd
-						sleep 1
+				# Update with options
+				if [ $PKG_NAME = "moode-player" ]; then
+					apt -y -o Dpkg::Options::="--force-confnew" install $PACKAGE
+					if [ $? -ne 0 ]; then
+						cancel_update "** Step failed"
+					fi
+				elif [ $PKG_NAME = "mpd" ]; then
+					apt -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" install $PACKAGE
+					if [ $? -ne 0 ]; then
+						cancel_update "** Step failed"
+					else
+						message_log "** - Starting mpd..."
+						for i in {1..6}
+						do
+							systemctl start mpd
+							sleep 1
+							STARTED=$(pgrep -c -x "mpd")
+							if [ $STARTED -ne 0 ]; then
+								break
+							fi
+						done
 						STARTED=$(pgrep -c -x "mpd")
 						if [ $STARTED -ne 0 ]; then
-							break
+							message_log "** - mpd started"
+						else
+							message_log "** - mpd failed to start after 3 tries"
 						fi
-					done
-					STARTED=$(pgrep -c -x "mpd")
-					if [ $STARTED -ne 0 ]; then
-						message_log "** - mpd started"
-					else
-						message_log "** - mpd failed to start after 3 tries"
 					fi
-				fi
-			elif [ $PKG_NAME = "shairport-sync" ]; then
-				apt -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" install $PACKAGE
-				if [ $? -ne 0 ]; then
-					cancel_update "** Step failed"
-				fi
-			elif [ $PKG_NAME = "upmpdcli" ]; then
-				apt -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" install $PACKAGE
-				if [ $? -ne 0 ]; then
-					cancel_update "** Step failed"
-				fi
-			elif [ $PKG_NAME = "bluez-alsa-utils" ] || [ $PKG_NAME = "libasound2-plugin-bluez" ]; then
-				dpkg --compare-versions $(dpkg-query -W -f='${Version}' $PKG_NAME) gt "4.2.0-2moode1"
-				if [ $? -eq 0 ]; then
-					message_log "** - Installed package is newer, update skipped"
+				elif [ $PKG_NAME = "shairport-sync" ]; then
+					apt -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" install $PACKAGE
+					if [ $? -ne 0 ]; then
+						cancel_update "** Step failed"
+					fi
+				elif [ $PKG_NAME = "upmpdcli" ]; then
+					apt -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" install $PACKAGE
+					if [ $? -ne 0 ]; then
+						cancel_update "** Step failed"
+					fi
+				elif [ $PKG_NAME = "bluez-alsa-utils" ] || [ $PKG_NAME = "libasound2-plugin-bluez" ]; then
+					dpkg --compare-versions $(dpkg-query -W -f='${Version}' $PKG_NAME) gt "4.2.0-2moode1"
+					if [ $? -eq 0 ]; then
+						message_log "** - Installed package is newer, update skipped"
+					else
+						apt -y install $PACKAGE
+						if [ $? -ne 0 ]; then
+							cancel_update "** Step failed"
+						fi
+					fi
+				elif [ $PKG_NAME = "caps" ]; then
+					apt -y install $PACKAGE --allow-downgrades
+					if [ $? -ne 0 ]; then
+						cancel_update "** Step failed"
+					fi
+				elif [ $PKG_NAME = "peppy-meter" ]; then
+					# Save the conf file updated via the earlier moode-player package install
+					cp /etc/peppymeter/config.txt /etc/peppymeter/config.txt.save
+					# This install will overwrite the conf (--force-confdef, --force-confold won't work for this package)
+					apt -y install $PACKAGE
+					if [ $? -ne 0 ]; then
+						cancel_update "** Step failed"
+					else
+						# Restore the conf file
+						mv /etc/peppymeter/config.txt.save /etc/peppymeter/config.txt
+						# Add new options for 2026-11-22-1moode1
+						grep -q '^volume.text.source' /etc/peppymeter/config.txt || sed -i '/^volume.gain.db.source/a volume.text.source = \/tmp\/peppy_volume' /etc/peppymeter/config.txt
+						grep -q '^text.source' /etc/peppymeter/config.txt || sed -i '/^volume.text.source/a text.source = \/tmp\/peppy_text' /etc/peppymeter/config.txt
+						grep -q '^volume.curve' /etc/peppymeter/config.txt || sed -i '/^text.source/a volume.curve = 0.0' /etc/peppymeter/config.txt
+					fi
+				# Libasound2 package set
+				elif [ $PKG_NAME = "libasound2-dev" ]; then
+					message_log "** - Updating libasound2 package set to $PKG_VER"
+					apt -y install libasound2-dev=$PKG_VER \
+						libasound2-data=$PKG_VER \
+						libasound2t64=$PKG_VER
+					if [ $? -ne 0 ]; then
+						cancel_update "** Step failed"
+					fi
 				else
 					apt -y install $PACKAGE
 					if [ $? -ne 0 ]; then
 						cancel_update "** Step failed"
 					fi
 				fi
-			elif [ $PKG_NAME = "caps" ]; then
-				apt -y install $PACKAGE --allow-downgrades
-				if [ $? -ne 0 ]; then
-					cancel_update "** Step failed"
-				fi
-			elif [ $PKG_NAME = "peppy-meter" ]; then
-				# Save the conf file updated via the earlier moode-player package install
-				cp /etc/peppymeter/config.txt /etc/peppymeter/config.txt.save
-				# This install will overwrite the conf (--force-confdef, --force-confold won't work for this package)
-				apt -y install $PACKAGE
-				if [ $? -ne 0 ]; then
-					cancel_update "** Step failed"
+			else
+				dpkg --compare-versions $PKG_VER "lt" $PKG_INSTALLED_VER
+				if [ $? -eq 0 ]; then
+					message_log "** - Skipping $PKG_NAME: installed version is newer"
 				else
-					# Restore the conf file
-					mv /etc/peppymeter/config.txt.save /etc/peppymeter/config.txt
-					# Add new options for 2026-11-22-1moode1
-					grep -q '^volume.text.source' /etc/peppymeter/config.txt || sed -i '/^volume.gain.db.source/a volume.text.source = \/tmp\/peppy_volume' /etc/peppymeter/config.txt
-					grep -q '^text.source' /etc/peppymeter/config.txt || sed -i '/^volume.text.source/a text.source = \/tmp\/peppy_text' /etc/peppymeter/config.txt
-					grep -q '^volume.curve' /etc/peppymeter/config.txt || sed -i '/^text.source/a volume.curve = 0.0' /etc/peppymeter/config.txt
+					message_log "** - Skipping $PKG_NAME: installed version is current"
 				fi
-			# Libasound2 package set
-			elif [ $PKG_NAME = "libasound2-dev" ]; then
-				message_log "** - Updating libasound2 package set to $PKG_VER"
-				apt -y install libasound2-dev=$PKG_VER \
-					libasound2-data=$PKG_VER \
-					libasound2t64=$PKG_VER
-				if [ $? -ne 0 ]; then
-					cancel_update "** Step failed"
-				fi
-			else
-				apt -y install $PACKAGE
-				if [ $? -ne 0 ]; then
-					cancel_update "** Step failed"
-				fi
-			fi
-		else
-			dpkg --compare-versions $PKG_VER "lt" $PKG_INSTALLED_VER
-			if [ $? -eq 0 ]; then
-				message_log "** - Skipping $PKG_NAME: installed version is newer"
-			else
-				message_log "** - Skipping $PKG_NAME: installed version is current"
 			fi
 		fi
 	fi
