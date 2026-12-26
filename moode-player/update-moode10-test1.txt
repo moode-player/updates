@@ -4,14 +4,10 @@
 # http://moodeaudio.org
 ########################################
 
-Date: 2026-MM-DD
+Date: 2026-12-26
 Release: 10.3.9
 ImageOnly: No
 
 Description: <p>DESCRIPTION</p><p>This package updates moOde to the latest release. Be sure to BACKUP your system before applying this update.</p>
 
-Relnotes: <p>RELEASE NOTES</p><ul class="updater-relnotes">
-<li>
-</li>
-
-</ul>
+Relnotes: <p>RELEASE NOTES</p><ul class="updater-relnotes"><li>New features</li><li>- Headbox 0.7.3 custom control panel for CamillaDSP</li><li>Packages</li><li>- MPD 0.25.2-1moode1</li><li>- Pibuz 2.10.0-1moode1 (user install)</li><li>- Shairport-sync 5.8.2-1moode1</li><li>- Mpd2cdspvolume 3.0.0-1moode1</li><li>- Alsa-lib 1.2.14-1+rpt1moode3</li><li>- CamillaDSP 5.0.0-beta.3</li><li>Security</li><li>- Validate btcmd parameter and HTML escape the command output</li><li>- Remove backup/restore user supplied script option (inherently dangerous)</li><li>- Sanitize ini values in backup/restore autocfg handlers</li><li>- Check the autocfg values before they reach a shell command or the database (PR967 @Gjuju)</li><li>- Pass the autocfg names and the ready-script wait as plain shell arguments (PR964 @Gjuju)</li><li>- Radio Browser: only fetch station logos from public addresses (PR962 @Gjuju)</li><li>- Escape quoted names sent to MPD (PR971 @gbh-uk, PR973 @Gjuju)</li><li>- Add newline to the regex pattern in chkValue() that handles shell characters</li><li>- Add validation for post variables that end up as args in syscmd()</li><li>Radio stations</li><li>- Solar Radio</li><li>- NME 1 & 2 (not broadcasting)</li><li>Updates</li><li>- Add volume sync from CamillaDSP to MPD via mpd2cdspvolume 3</li><li>- Add support for Browsers without screen.orientation (PR970 @Gjuju)</li><li>- Add program version info to (i) help in Renderer Config</li><li>- Add DiskSubtitle tag to Library Tag view and Audio Info (@wlowes)</li><li>- Add Prefs option for metadata under cover art in CoverView wide (@nagras)</li><li>- Rework CamillaDSP file management into tables (PR957 @Gjuju)</li><li>- Activate CamillaDSP configs through one method (PR958 @Gjuju)</li><li>- Escape the Bluetooth controller output shown in blu-config (PR966 @Gjuju)</li><li>- Check station names read from an import archive (PR965 @Gjuju)</li><li>- Restore only the entries a backup writes (PR963 @Gjuju)</li><li>- Bump to v6-moode-meters (includes Classic Phase Linear)</li><li>Bug fixes</li><li>- Renderer Resume MPD not waiting for ALSA output to close</li><li>- System info shows "Not installed" for pibuz</li><li>- After restore, Soloist is ON but no API key</li><li>- Recently Added typeerror when no tracks (PR952 @gbh_uk)</li><li>- Clock Radio events are skipped when DST occurs (PR956 @Gjuju)</li><li>- Fix loud burst when the volume type switches to CamillaDSP (PR960 @Gjuju)</li><li>- USB audio hotplug remove for two devices of the same name (PR969 @Gjuju)</li><li>- Args passed to the shell in moodeutl not escaped (PR986 @Gjuju)</li><li>- Part count check in detectSMBVersion() (PR984 @Gjuju)</li><li>- Unset and misread values in sysinfo.sh (PR981 @Gjuju)</li><li>- LCD updater remains on after being turned off (PR988 @Gjuju)</li><li>- CPU load cap and cache option help in moodeutl (PR978 @akshaytheflash)</ul>
