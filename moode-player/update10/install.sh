@@ -9,7 +9,7 @@
 #
 
 # Part 1: In-place update date (same as moOde release date)
-INPLACE_UPDATE_DATE="2026-12-27"
+INPLACE_UPDATE_DATE="2026-12-28"
 MOODE_RELEASE="10.3.9-1moode1"
 SQLDB=/var/local/www/db/moode-sqlite3.db
 
@@ -26,7 +26,7 @@ camillagui=5.0.0-1moode1~dev5
 python3-camilladsp-plot=4.1.0-1moode1
 python3-camilladsp=5.0.0-1moode1~dev3
 alsa-cdsp=1.3.1-1moode1
-headbox=0.7.3-1moode1
+headbox=0.7.4-1moode1
 upmpdcli=1.9.17-1moode1
 upmpdcli-tidal=1.9.17-1moode1
 upmpdcli-qobuz=1.9.17-1moode1
