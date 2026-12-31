@@ -22,7 +22,7 @@ squeezelite=2.0.0-1541+git20250609.72e1fd8-1moode1
 caps=0.9.26-1moode1
 chromium
 camilladsp=5.0.0-1moode1~dev5
-camillagui=5.0.0-1moode1~dev5
+camillagui=5.0.0-1moode1~dev6
 python3-camilladsp-plot=4.1.0-1moode1
 python3-camilladsp=5.0.0-1moode1~dev3
 alsa-cdsp=1.3.1-1moode1
